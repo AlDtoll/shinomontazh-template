@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Юнакс Групп — Шиномонтаж в Новосибирске</title>
+    <meta name="description" content="Шиномонтаж, балансировка, хранение шин. Быстро, качественно, с гарантией. Новосибирск, Первомайская 140.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; color: #1a1a1a; background: #fff; }
+
+        /* NAV */
+        nav {
+            background: #111;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-logo { color: white; font-weight: 800; font-size: 1.1rem; }
+        .nav-logo span { color: #f97316; }
+        .nav-phone { color: #f97316; font-weight: 700; text-decoration: none; font-size: 1rem; }
+        .nav-phone:hover { color: white; }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #111 0%, #1f1f1f 100%);
+            color: white;
+            padding: 64px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '🔧';
+            position: absolute;
+            font-size: 200px;
+            right: -20px;
+            top: -20px;
+            opacity: 0.05;
+        }
+        .hero-inner { max-width: 700px; }
+        .hero-badge {
+            display: inline-block;
+            background: #f97316;
+            color: white;
+            border-radius: 4px;
+            padding: 4px 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 18px;
+        }
+        .hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+        .hero h1 span { color: #f97316; }
+        .hero p { font-size: 1.05rem; color: rgba(255,255,255,0.75); margin-bottom: 28px; line-height: 1.6; max-width: 540px; }
+        .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
+        .btn-cta {
+            background: #f97316;
+            color: white;
+            font-weight: 800;
+            padding: 15px 32px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        .btn-cta:hover { opacity: 0.9; transform: translateY(-2px); }
+        .btn-call {
+            background: transparent;
+            color: white;
+            font-weight: 700;
+            padding: 15px 28px;
+            border-radius: 8px;
+            border: 2px solid rgba(255,255,255,0.3);
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: border-color 0.2s;
+        }
+        .btn-call:hover { border-color: white; }
+        .hero-perks { display: flex; gap: 24px; flex-wrap: wrap; }
+        .perk { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: rgba(255,255,255,0.65); }
+        .perk-icon { font-size: 1rem; }
+
+        /* STATS */
+        .stats-bar {
+            background: #f97316;
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            flex-wrap: wrap;
+        }
+        .stat {
+            text-align: center;
+            padding: 20px 40px;
+            color: white;
+            border-right: 1px solid rgba(255,255,255,0.2);
+        }
+        .stat:last-child { border-right: none; }
+        .stat-num { font-size: 1.6rem; font-weight: 800; }
+        .stat-label { font-size: 0.75rem; opacity: 0.85; margin-top: 2px; }
+
+        /* SECTION */
+        section { padding: 64px 24px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .section-title { font-size: 1.75rem; font-weight: 800; margin-bottom: 6px; }
+        .section-title span { color: #f97316; }
+        .section-sub { color: #6b7280; margin-bottom: 36px; }
+
+        /* SERVICES */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .service-card {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 24px 20px;
+            border-left: 4px solid #f97316;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .service-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+        .service-icon { font-size: 2rem; margin-bottom: 10px; }
+        .service-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+        .service-card p { font-size: 0.82rem; color: #6b7280; }
+
+        /* PRICES */
+        .prices { background: #f9fafb; }
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+            font-size: 0.9rem;
+        }
+        .price-table th {
+            background: #111;
+            color: white;
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .price-table th:last-child { color: #f97316; }
+        .price-table td { padding: 13px 16px; border-bottom: 1px solid #f3f4f6; }
+        .price-table tr:last-child td { border-bottom: none; }
+        .price-table tr:hover td { background: #fff7ed; }
+        .price-table td:last-child { font-weight: 700; color: #f97316; }
+        .price-note { font-size: 0.8rem; color: #9ca3af; margin-top: 12px; }
+
+        /* WHY */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .why-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+        .why-icon { font-size: 2rem; margin-bottom: 10px; }
+        .why-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+        .why-card p { font-size: 0.83rem; color: #6b7280; line-height: 1.5; }
+
+        /* BOOKING FORM */
+        .booking { background: #111; color: white; }
+        .booking .section-title { color: white; }
+        .booking .section-sub { color: rgba(255,255,255,0.5); }
+        .booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+        .booking-info { display: flex; flex-direction: column; gap: 20px; }
+        .info-item { display: flex; gap: 14px; }
+        .info-icon { font-size: 1.4rem; flex-shrink: 0; }
+        .info-item h4 { font-size: 0.78rem; text-transform: uppercase; color: rgba(255,255,255,0.45); letter-spacing: 0.06em; margin-bottom: 4px; }
+        .info-item p { color: white; font-weight: 600; font-size: 0.95rem; }
+        .info-item a { color: #f97316; text-decoration: none; font-weight: 700; }
+
+        .form-card { background: white; color: #1a1a1a; border-radius: 16px; padding: 32px; }
+        .form-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 20px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: #374151; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 11px 14px;
+            border: 2px solid #e5e7eb; border-radius: 8px;
+            font-size: 0.9rem; font-family: inherit; color: #1a1a1a;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: #f97316; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .btn-submit {
+            width: 100%; background: #f97316; color: white;
+            border: none; border-radius: 8px; padding: 14px;
+            font-weight: 800; font-size: 0.95rem; cursor: pointer;
+            transition: opacity 0.2s; margin-top: 4px;
+        }
+        .btn-submit:hover { opacity: 0.9; }
+        .form-note { font-size: 0.75rem; color: #9ca3af; text-align: center; margin-top: 8px; }
+        .success-msg { display: none; text-align: center; padding: 24px; }
+        .success-msg .icon { font-size: 2.5rem; margin-bottom: 10px; }
+        .success-msg h3 { font-weight: 700; margin-bottom: 6px; }
+        .success-msg p { color: #6b7280; font-size: 0.88rem; }
+
+        /* MAP PLACEHOLDER */
+        .map-block {
+            background: #f3f4f6;
+            border-radius: 12px;
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: #6b7280;
+            text-align: center;
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0a0a0a;
+            color: rgba(255,255,255,0.4);
+            text-align: center;
+            padding: 20px 24px;
+            font-size: 0.8rem;
+        }
+        footer a { color: rgba(255,255,255,0.4); }
+
+        @media (max-width: 640px) {
+            .booking-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .stat { padding: 16px 20px; }
+            .hero { padding: 48px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-logo">Юнакс<span>Групп</span></div>
+    <a href="tel:+79232285525" class="nav-phone">+7 (923) 228-55-25</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-badge">⚡ Шиномонтаж · Балансировка · Хранение шин</div>
+        <h1>Шиномонтаж<br>в <span>Новосибирске</span><br>— за 30 минут</h1>
+        <p>Замена, балансировка и ремонт шин без очередей. Работаем без выходных. Гарантия на все виды работ.</p>
+        <div class="hero-btns">
+            <a href="#booking" class="btn-cta">Записаться онлайн</a>
+            <a href="tel:+79232285525" class="btn-call">📞 Позвонить</a>
+        </div>
+        <div class="hero-perks">
+            <div class="perk"><span class="perk-icon">✅</span> Без очередей</div>
+            <div class="perk"><span class="perk-icon">✅</span> Гарантия</div>
+            <div class="perk"><span class="perk-icon">✅</span> Пн–Вс 8:00–21:00</div>
+            <div class="perk"><span class="perk-icon">✅</span> Оплата картой</div>
+        </div>
+    </div>
+</section>
+
+<div class="stats-bar">
+    <div class="stat"><div class="stat-num">7 лет</div><div class="stat-label">на рынке</div></div>
+    <div class="stat"><div class="stat-num">5 000+</div><div class="stat-label">клиентов</div></div>
+    <div class="stat"><div class="stat-num">4.7 ★</div><div class="stat-label">рейтинг 2ГИС</div></div>
+    <div class="stat"><div class="stat-num">30 мин</div><div class="stat-label">среднее время</div></div>
+</div>
+
+<!-- SERVICES -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Наши <span>услуги</span></h2>
+        <p class="section-sub">Всё для ваших колёс в одном месте</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🔄</div>
+                <h3>Шиномонтаж</h3>
+                <p>Снятие, монтаж, демонтаж шин на литых и стальных дисках</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚖️</div>
+                <h3>Балансировка</h3>
+                <p>Компьютерная балансировка колёс для плавного хода</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🩹</div>
+                <h3>Ремонт проколов</h3>
+                <p>Грибок, жгут, жидкая заплатка — быстро и надёжно</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📦</div>
+                <h3>Хранение шин</h3>
+                <p>Сезонное хранение комплекта шин в отапливаемом помещении</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔩</div>
+                <h3>Подкачка</h3>
+                <p>Проверка и накачка шин до нужного давления</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚗</div>
+                <h3>Сезонная замена</h3>
+                <p>Быстрая смена летней и зимней резины со своих запасов</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICES -->
+<section class="prices" id="prices">
+    <div class="container">
+        <h2 class="section-title">Цены на <span>шиномонтаж</span></h2>
+        <p class="section-sub">Стоимость за одно колесо, включая балансировку</p>
+        <table class="price-table">
+            <thead>
+                <tr>
+                    <th>Размер</th>
+                    <th>Снятие/установка</th>
+                    <th>Монтаж/демонтаж</th>
+                    <th>Балансировка</th>
+                    <th>Итого</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>R13 – R14</td><td>100 ₽</td><td>200 ₽</td><td>150 ₽</td><td>450 ₽</td></tr>
+                <tr><td>R15</td><td>100 ₽</td><td>220 ₽</td><td>160 ₽</td><td>480 ₽</td></tr>
+                <tr><td>R16</td><td>100 ₽</td><td>250 ₽</td><td>170 ₽</td><td>520 ₽</td></tr>
+                <tr><td>R17</td><td>100 ₽</td><td>280 ₽</td><td>190 ₽</td><td>570 ₽</td></tr>
+                <tr><td>R18</td><td>100 ₽</td><td>320 ₽</td><td>200 ₽</td><td>620 ₽</td></tr>
+                <tr><td>R19 – R20</td><td>100 ₽</td><td>380 ₽</td><td>220 ₽</td><td>700 ₽</td></tr>
+                <tr><td>Ремонт прокола</td><td colspan="3">Жгут / грибок</td><td>350 ₽</td></tr>
+                <tr><td>Хранение шин</td><td colspan="3">Сезон (4 шины)</td><td>от 1 500 ₽</td></tr>
+            </tbody>
+        </table>
+        <p class="price-note">* Цены указаны за 1 колесо. Скидка 10% при заказе полного комплекта (4 колеса).</p>
+    </div>
+</section>
+
+<!-- WHY -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Почему выбирают <span>нас</span></h2>
+        <p class="section-sub"></p>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon">⏱</div>
+                <h3>Без очереди</h3>
+                <p>Запись онлайн — приезжаете к точному времени, без ожидания</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">🔧</div>
+                <h3>Опытные мастера</h3>
+                <p>Работаем с 2017 года. Знаем как с литыми, так и со стальными дисками</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">🛡</div>
+                <h3>Гарантия</h3>
+                <p>Гарантируем качество монтажа и балансировки. Переделаем бесплатно</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">💳</div>
+                <h3>Любой способ оплаты</h3>
+                <p>Наличные, карта, перевод по СБП — как вам удобно</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+    <div class="container">
+        <h2 class="section-title">Записаться<span style="color:#f97316"> онлайн</span></h2>
+        <p class="section-sub">Оставьте заявку — перезвоним и подтвердим время</p>
+        <div class="booking-grid">
+            <div class="booking-info">
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div>
+                        <h4>Адрес</h4>
+                        <p>Новосибирск, Первомайская ул., 140</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div>
+                        <h4>Телефон</h4>
+                        <a href="tel:+79232285525">+7 (923) 228-55-25</a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">💬</div>
+                    <div>
+                        <h4>WhatsApp</h4>
+                        <a href="https://wa.me/79232285525">Написать в WhatsApp</a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">🕐</div>
+                    <div>
+                        <h4>Время работы</h4>
+                        <p>Пн – Вс: 8:00 – 21:00</p>
+                    </div>
+                </div>
+                <div class="map-block">
+                    📍 Первомайская ул., 140<br><br>
+                    <small>Яндекс.Карты или Google Maps будут здесь</small>
+                </div>
+            </div>
+            <div class="form-card">
+                <h3>Оставить заявку</h3>
+                <form id="bookingForm" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label>Услуга</label>
+                        <select name="service" required>
+                            <option value="">— Выберите —</option>
+                            <option>Шиномонтаж + балансировка</option>
+                            <option>Только балансировка</option>
+                            <option>Ремонт прокола</option>
+                            <option>Сезонная замена</option>
+                            <option>Хранение шин</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Размер шин</label>
+                        <select name="size">
+                            <option value="">— Выберите —</option>
+                            <option>R13–R14</option>
+                            <option>R15</option>
+                            <option>R16</option>
+                            <option>R17</option>
+                            <option>R18</option>
+                            <option>R19–R20</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Удобная дата</label>
+                            <input type="date" name="date" id="dateInput">
+                        </div>
+                        <div class="form-group">
+                            <label>Время</label>
+                            <select name="time">
+                                <option>08:00 – 10:00</option>
+                                <option>10:00 – 12:00</option>
+                                <option>12:00 – 14:00</option>
+                                <option>14:00 – 17:00</option>
+                                <option>17:00 – 21:00</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Имя</label>
+                            <input type="text" name="name" placeholder="Александр" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Телефон</label>
+                            <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit">Записаться →</button>
+                    <p class="form-note">Подтвердим запись по телефону в течение 15 минут</p>
+                </form>
+                <div class="success-msg" id="successMsg">
+                    <div class="icon">✅</div>
+                    <h3>Заявка принята!</h3>
+                    <p>Перезвоним в течение 15 минут и подтвердим время.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    Сайт сделан в <a href="https://sitebystro.ru" target="_blank">СайтБыстро</a>
+</footer>
+
+<script>
+document.getElementById('dateInput').min = new Date().toISOString().split('T')[0];
+
+function submitForm(e) {
+    e.preventDefault();
+    const data = new FormData(e.target);
+    const text = `🔧 Заявка на шиномонтаж!\n\nУслуга: ${data.get('service')}\nРазмер: ${data.get('size')}\nДата: ${data.get('date')}, ${data.get('time')}\nИмя: ${data.get('name')}\nТелефон: ${data.get('phone')}`;
+
+    fetch('https://api.telegram.org/bot8652185579:AAHf6FoeRsbV_hyfs0-mdnwdv-qIhWA6JWk/sendMessage', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ chat_id: '579387502', text })
+    }).catch(() => {});
+
+    e.target.style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+}
+</script>
+</body>
+</html>
